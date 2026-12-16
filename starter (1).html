@@ -1,0 +1,152 @@
+<!-- Ironclad Securety starter version for trial customers — built 2026-12-13.
+     Honest scope: on-device checks, optional general-area lookup, lockdown checklist.
+     Does NOT trace hackers, contact authorities, or monitor accounts in the background.
+     Checks run on the customer's device. Checklist ticks stay in their browser only. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ironclad Securety starter version — check this device, see your general area, and lock down your accounts, one step at a time.">
+<title>Ironclad Securety — Starter Version</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #f1f5f9; line-height: 1.6; }
+  header { background: linear-gradient(180deg, #0f172a, #1e293b); padding: 40px 20px 32px; text-align: center; }
+  .badge { display: inline-block; background: #16a34a; color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; margin-bottom: 16px; }
+  h1 { margin: 0 0 10px; font-size: 2rem; line-height: 1.15; }
+  header p { max-width: 620px; margin: 0 auto; color: #cbd5e1; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 20px 56px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+  .starter { background: #fef3c7; color: #451a03; border-left: 4px solid #d99300; padding: 14px 16px; border-radius: 8px; margin-bottom: 20px; }
+  h2 { margin: 0 0 12px; font-size: 1.3rem; color: #fff; }
+  .ok { color: #4ade80; font-weight: 700; }
+  .bad { color: #f87171; font-weight: 700; }
+  button, .btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; border: 0; font-size: 1rem; margin-top: 10px; cursor: pointer; }
+  label { display: block; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin: 10px 0; color: #e2e8f0; }
+  label input { margin-right: 10px; transform: scale(1.2); }
+  a { color: #4ade80; }
+  .fine { font-size: 0.9rem; color: #94a3b8; text-align: center; margin-top: 24px; }
+  ul { margin: 8px 0 0; padding-left: 20px; color: #cbd5e1; }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Starter version — founding customers</span>
+  <h1>Ironclad Securety</h1>
+  <p><strong>A lifesaver for your digital life.</strong></p>
+  <p>Welcome to your 14-day free trial. Start here, one step at a time.</p>
+</header>
+
+<main>
+  <div class="starter">
+    <strong>What this starter version does, honestly:</strong> it checks this device right now, can show your general area from your connection, and walks you through locking down your accounts.
+    It does <strong>not</strong> yet trace hackers, contact authorities, or watch your accounts in the background. Ironclad is built to grow into that watchdog, and founding customers help test each step.
+    Your checks run on your device. Nothing here is sent to Ironclad.
+  </div>
+
+  <section class="card">
+    <h2>1. This device, right now</h2>
+    <p id="secure">Checking…</p>
+    <p id="device">Checking…</p>
+    <p id="browser">Checking…</p>
+  </section>
+
+  <section class="card">
+    <h2>2. My general area (from my connection)</h2>
+    <p>An IP address can usually show a general area and provider — city or region, <strong>not</strong> an exact street address. Hackers often hide behind VPNs, which is why Ironclad says “trace as closely as possible.”</p>
+    <p>Tap only if you want to see your own general area. This asks a public lookup service for the city/region of this connection.</p>
+    <button type="button" onclick="lookupArea()">Show my general area</button>
+    <p id="location"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Lock down your accounts — checklist</h2>
+    <p>Tick each one off as you do it. Your ticks stay in this browser on this device only.</p>
+    <label><input type="checkbox" data-check="password"> Change your main email password to a new one you have never used anywhere else.</label>
+    <label><input type="checkbox" data-check="twostep"> Turn on 2-step verification / two-factor authentication on your email.</label>
+    <label><input type="checkbox" data-check="devices"> Check signed-in devices on your email and sign out anything you do not recognize.</label>
+    <label><input type="checkbox" data-check="bank"> Turn on bank / card alerts for every charge, so money moves are never silent.</label>
+    <label><input type="checkbox" data-check="social"> Turn on two-factor authentication on Facebook / social accounts.</label>
+    <label><input type="checkbox" data-check="recovery"> Check your recovery phone and recovery email are yours, and up to date.</label>
+    <p id="progress"></p>
+    <ul>
+      <li>Google accounts: <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener">Google Security Checkup</a></li>
+      <li>Report cyber crime: <a href="https://www.ic3.gov" target="_blank" rel="noopener">ic3.gov</a> and <a href="https://ReportFraud.ftc.gov" target="_blank" rel="noopener">ReportFraud.ftc.gov</a></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>4. Test alert</h2>
+    <p>Tap to try an alert. This is only a test on this screen — no one is contacted.</p>
+    <button type="button" onclick="testAlert()">Send a test alert</button>
+    <p id="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>Your trial</h2>
+    <ul>
+      <li>14 days free, then billed at the plan you chose: $7.99 a month, or $59 a year flat.</li>
+      <li>Cancel anytime before day 14 and you will not be charged.</li>
+      <li>Every 50th customer gets a free month. Tell a loved one, when they subscribe you both get 5% off your next monthly subscription. Leave an honest video review and get 5% off an annual subscription.</li>
+      <li>Your data stays yours: no third-party storage, no servers needed for Ironclad to store your data.</li>
+    </ul>
+  </section>
+
+  <p class="fine">Ironclad Securety is a security watchdog. No security can promise a total block against every cyber criminal. Ironclad strives for the very best protection. If you are in immediate danger, call 911.</p>
+</main>
+
+<script>
+document.getElementById('secure').innerHTML = location.protocol === 'https:'
+  ? '<span class="ok">✓</span> This page loaded securely (HTTPS).'
+  : '<span class="bad">✗</span> This page did NOT load securely. Do not enter passwords here.';
+document.getElementById('device').textContent =
+  'Time zone: ' + (Intl.DateTimeFormat().resolvedOptions().timeZone || 'not shown') +
+  ' — language: ' + (navigator.language || 'not shown') +
+  ' — online: ' + (navigator.onLine ? 'yes' : 'no') + '.';
+document.getElementById('browser').textContent =
+  'Cookies: ' + (navigator.cookieEnabled ? 'enabled' : 'disabled') +
+  ' — screen: ' + window.screen.width + ' × ' + window.screen.height + '.';
+
+function lookupArea(){
+  var el = document.getElementById('location');
+  el.textContent = 'Looking up your general area…';
+  fetch('https://ipwho.is/')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d || d.success === false) throw new Error('lookup failed');
+      el.innerHTML = 'General area: <strong>' + (d.city || 'not shown') + ', ' + (d.region || '') + ' ' + (d.country || '') + '</strong><br>' +
+        'Provider: ' + ((d.connection && (d.connection.isp || d.connection.org)) || 'not shown') + '<br>' +
+        'Connection (IP): ' + (d.ip || 'not shown') + ' — shown only on this screen.';
+    })
+    .catch(function(){
+      el.textContent = 'Could not look up the general area right now. That is okay — try again later.';
+    });
+}
+
+function testAlert(){
+  document.getElementById('alert').innerHTML =
+    '<span class="ok">✓ Test alert worked.</span> This was only a test on this screen — no authorities were contacted.';
+}
+
+var boxes = document.querySelectorAll('[data-check]');
+function updateProgress(){
+  var done = 0;
+  boxes.forEach(function(b){
+    if (b.checked) done++;
+    try { localStorage.setItem('ironclad-starter-' + b.dataset.check, b.checked ? '1' : '0'); } catch(e) {}
+  });
+  document.getElementById('progress').textContent =
+    done === boxes.length
+      ? '✓ All ' + boxes.length + ' lockdown steps done. Peace of mind, earned.'
+      : done + ' of ' + boxes.length + ' lockdown steps done.';
+}
+boxes.forEach(function(b){
+  try { b.checked = localStorage.getItem('ironclad-starter-' + b.dataset.check) === '1'; } catch(e) {}
+  b.addEventListener('change', updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>
