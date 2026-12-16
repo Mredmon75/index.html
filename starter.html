@@ -112,12 +112,11 @@ document.getElementById('browser').textContent =
 function lookupArea(){
   var el = document.getElementById('location');
   el.textContent = 'Looking up your general area…';
-  fetch('https://ipwho.is/')
+  fetch('https://ipapi.co/json/')
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if (!d || d.success === false) throw new Error('lookup failed');
-      el.innerHTML = 'General area: <strong>' + (d.city || 'not shown') + ', ' + (d.region || '') + ' ' + (d.country || '') + '</strong><br>' +
-        'Provider: ' + ((d.connection && (d.connection.isp || d.connection.org)) || 'not shown') + '<br>' +
+      el.innerHTML = 'General area: <strong>' + (d.city || 'not shown') + ', ' + (d.region || '') + ' ' + (d.country_name || '') + '</strong><br>' +
+        'Provider: ' + (d.org || 'not shown') + '<br>' +
         'Connection (IP): ' + (d.ip || 'not shown') + ' — shown only on this screen.';
     })
     .catch(function(){
